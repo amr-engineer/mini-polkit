@@ -1,4 +1,5 @@
 CC = gcc
+CFLAGS =-Wall -Wextra -std=c99
 CPPFLAGS = $(shell pkg-config --cflags polkit-agent-1 glib-2.0)
 LDFLAGS = $(shell pkg-config --libs polkit-agent-1 glib-2.0)
 
@@ -10,7 +11,7 @@ TARGET = mini-polkit
 SRC = mini-polkit.c
 
 $(TARGET): $(SRC)
-	$(CC) $(CPPFLAGS) -o $@ $< $(LDFLAGS)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $< $(LDFLAGS)
 
 install: $(TARGET)
 	mkdir -p $(DESTDIR)/usr/bin
